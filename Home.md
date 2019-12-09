@@ -12,7 +12,7 @@ This class represent a simple monom of shape ax^b where a is a real number and b
 
 ## Implemented functions: 
 -	Public Monom(String s)- creates  a new valid monom within a given string input. A monom can be valid if his shape is: ax^b. The functions updateStringForValidation and checkValid check if the input string is valid.
-	The string separates into tokens using the string tokenizer, part one is the real number – coefficient and the second part is a the integer number- power.
+	The string separates into tokens using the string tokenizer, part one is the real number – coefficient and the second part is a the integer number- power. If the string is invalid - throws RuntimeException.
 -	updateStringForValidation- taking care of edge corner cases where the input string is valid but the number ‘1’ does not appear before the variable x as an example “-x,x,+x” etc. These cases considered valid mathematically but can cause problems when parseing the string into number.
 -	checkValid- checks if the given input string is valid using regex expression.
 	A regex expression is a sequence of characters that define a search pattern. We built a pattern that represents the valid shape of monom and whenever there is a match (using java regex pattern and matcher -java.util.regex) the function returns true.
@@ -31,7 +31,7 @@ The polynom class represent as an arraylist of monoms.
 
 ## Implemented functions:
 -	Polynom()-empty constractor.
--	Polynom(String)- creates  a new valid polynom within a given string input. We use the split string function to separate the polynom to monoms and check if all monoms are valid and creates a new polynom.
+-	Polynom(String)- creates  a new valid polynom within a given string input. We use the split string function to separate the polynom to monoms and check if all monoms are valid and creates a new polynom. If the string is invalid - throws RuntimeException.
 -	toString- returns the polynom as a string.
 -	f- returns the value of p(X).
 -	add-computes addition between two polynoms.
@@ -58,27 +58,31 @@ This class represent a complex function type y=g(f1(x),f2(x)), where both f1,f2 
 -	f- returns the value of  y=g(f1(x),f2(x)). g is an operation.
 -	plus-Add to this complex_function the f1 complex_function.
 -	mul-Multiply to this complex_function the f1 complex_function.
--	div-Divides this complex_function the f1 complex_function.
+-	div-Divides this complex_function the f1 complex_function.If fx2 is 0, throws IIlegalArithmethic Exception (Cannot divide by zero).
 -	max-Computes the maximum over this complex_function and the f1 complex_function.
 -	min-Computes the minimum over this complex_function and the f1 complex_function.
 -	comp-This method wrap the f1 complex_function with this function: this.f(f1(x)).
--	left-returns the left side of the complex function - this side should always exists (should NOT be null).
+-	left-returns the left side of the complex function - this side should always exists (should NOT be null).throws Runtime Exception.
 -	right-returns the right side of the complex function - this side might not exists (aka equals null).
 -	getOp-The complex_function oparation: plus, mul, div, max, min, comp.
--	equals- computes logically comparation, returns true if and only if these two functions returns the same value of f(x). X is in the range [0,1000000] integer wise. We use this approach to implement the function because there any infine ways to represent a complex function as a polynom thus, we cannot compare functions by represnation.
-For example if we did compare using representation way polynom- "2x" and complex function- plus(x,x) this will return false. 
+-	equals- computes logically comparation, returns true if and only if these two functions returns the same value of f(x) X is in the range [0,1000000] integer wise.In this fucntion we confornated an issue there are infine ways to represent a complex function thus, we cannot compare functions by represnation.
+For example if we did compare using representation approach polynom- "2x" and complex function- plus(x,x) this will return false. 
 -	copy- returns a new copy complex function.
 -	convert(String operation)-converts a given string as operation to an enum operation. 
--	initFromString- returns function of a new complex function created from string.
-	Seperate the string into three pars: operation,fx1,fx2.
+-	initFromString- returns function of a new complex function created from string. 
+	We separate the string into three parts: operation,fx1,fx2.
+Valid complex function string is in the shape of g(fx1,fx2). g is an operation.
+The first part is the operation- we substring the original string until we find the first '('.
+Then, we remove first '(' and last ')' from the input string, now we know that fx1 and fx2 are separated by ','.
+We keep this process and divide the strings until we get to our base case which is a genuine polynom and the method recursion stops.  
 -	toString- returns the complex function as a string.
 
 ## Class Function_GuI
-This class represents a collection of mathematical functions which can be presented on a GUI window and can be saved (and load) to file. 
+This class represents a collection of mathematical functions that can be presented on a GUI window and can be saved (and load) to file. 
 
 ## Implemented functions:
 -	Function_GUI()-empty constractor.
--	initFromFile- Init a new collection of functions from a file.
--	SaveFromFile- Save the functions collection to a file.
+-	initFromFile- Init a new collection of functions from a file. throws IOException
+-	SaveFromFile- Save the functions collection to a file.throws IOException
 -	drawFunctions(int width,int height, Range rx,Range ry, int resolution)-  Draws all the functions in the collection in a GUI window.
--	drawFunctions(String json_file)-  Draws all the functions in the collection in a GUI window using the given JSON file with all the parameters for the GUI window.
+-	drawFunctions(String json_file)- throws IOException- Draws all the functions in the collection in a GUI window using the given JSON file with all the parameters for the GUI window. If the given file is not valid we use default parameters.
