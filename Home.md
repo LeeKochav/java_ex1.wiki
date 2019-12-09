@@ -65,8 +65,8 @@ This class represent a complex function type y=g(f1(x),f2(x)), where both f1,f2 
 -	left-returns the left side of the complex function - this side should always exists (should NOT be null).throws Runtime Exception.
 -	right-returns the right side of the complex function - this side might not exists (aka equals null).
 -	getOp-The complex_function oparation: plus, mul, div, max, min, comp.
--	equals- computes logically comparation, returns true if and only if these two functions returns the same value of f(x) X is in the range [0,1000000] integer wise.In this fucntion we confornated an issue there are infine ways to represent a complex function thus, we cannot compare functions by represnation.
-For example if we did compare using representation approach polynom- "2x" and complex function- plus(x,x) this will return false. 
+-	equals- computes logically comparation between two complex functuins. In this method we confornated an issue: there are infine ways to represent a complex function thus, we cannot compare functions by represnation.
+For example, if we did compare using representation approach polynom- "2x" and complex function- plus(x,x) this will return false. This is the reason why our method returns true if and only if these two functions have the same value of f(x) X is in the range [0,1000000] integer wise.
 -	copy- returns a new copy complex function.
 -	convert(String operation)-converts a given string as operation to an enum operation. 
 -	initFromString- returns function of a new complex function created from string. 
