@@ -53,7 +53,7 @@ This class represent a complex function type y=g(f1(x),f2(x)), where both f1,f2 
 -	ComplexFunction()-creates a new complex function f1,f2=null, operation is None.
 -	ComplexFunction(function f1)-creates a new complex function conatins only f1 operation is None.
 -	ComplexFunction(operation op,fuction f1,function f2)-creates a new complex contains f1,f2 and operation.
--	ComplexFunction(String op,fuction f1,function f2)-creates a new complex contains f1,f2 and operation. Convert the stringn operation into the relevant operation from the enum type.  
+-	ComplexFunction(String op,fuction f1,function f2)-creates a new complex contains f1,f2 and operation. Convert the string operation into the relevant operation from the enum type.  
 -	ComplexFunction(ComplexFunction c)-copy constractor.
 -	f- returns the value of  y=g(f1(x),f2(x)). g is an operation.
 -	plus-Add to this complex_function the f1 complex_function.
@@ -65,7 +65,8 @@ This class represent a complex function type y=g(f1(x),f2(x)), where both f1,f2 
 -	left-returns the left side of the complex function - this side should always exists (should NOT be null).
 -	right-returns the right side of the complex function - this side might not exists (aka equals null).
 -	getOp-The complex_function oparation: plus, mul, div, max, min, comp.
--	equals- computes logically comparation, returns true if and only if these two functions returns the same value of f(x) (x is in the range [0,1000000]).
+-	equals- computes logically comparation, returns true if and only if these two functions returns the same value of f(x). X is in the range [0,1000000] integer wise. We use this approach to implement the function because there any infine ways to represent a complex function as a polynom thus, we cannot compare functions by represnation.
+For example if we did compare using representation way polynom- "2x" and complex function- plus(x,x) this will return false. 
 -	copy- returns a new copy complex function.
 -	convert(String operation)-converts a given string as operation to an enum operation. 
 -	initFromString- returns function of a new complex function created from string.
