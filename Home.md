@@ -77,7 +77,7 @@ Then, we remove first '(' and last ')' from the input string, now we know that f
 We keep this process and divide the strings until we get to our base case which is a genuine polynom and the method recursion stops.  
 -	toString- returns the complex function as a string.
 
-## Class Function_GuI
+## Class Function_GUI
 This class represents a collection of mathematical functions that can be presented on a GUI window and can be saved (and load) to file. The Function_GuI class represent as an arraylist of functions.
 
 ## Implemented functions:
