@@ -66,7 +66,7 @@ This class represent a complex function type y=g(f1(x),f2(x)), where both f1,f2 
 -	right-returns the right side of the complex function - this side might not exists (aka equals null).
 -	getOp-The complex_function oparation: plus, mul, div, max, min, comp.
 -	equals- computes logically comparation between two complex functuins. In this method we confornated an issue: there are infine ways to represent a complex function thus, we cannot compare functions by represnation.
-For example, if we did compare using representation approach polynom- "2x" and complex function- plus(x,x) this will return false. This is the reason why our method returns true if and only if these two functions have the same value of f(x) X is in the range [0,1000000] integer wise.
+For example, if we did compare using representation approach polynom- "2x" and complex function- plus(x,x) this will return false. This is the reason why our method returns true if and only if these two functions have the same value of f(x), x is in the range [0,1000000] integer wise.
 -	copy- returns a new copy complex function.
 -	convert(String operation)-converts a given string as operation to an enum operation. 
 -	initFromString- returns function of a new complex function created from string. 
@@ -86,3 +86,4 @@ This class represents a collection of mathematical functions that can be present
 -	SaveFromFile- Save the functions collection to a file.throws IOException
 -	drawFunctions(int width,int height, Range rx,Range ry, int resolution)-  Draws all the functions in the collection in a GUI window.
 -	drawFunctions(String json_file)- throws IOException- Draws all the functions in the collection in a GUI window using the given JSON file with all the parameters for the GUI window. If the given file is not valid we use default parameters.
+-	For drawing functions on the graph, we used StdDraw library.
